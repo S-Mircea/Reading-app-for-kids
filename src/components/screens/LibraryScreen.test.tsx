@@ -74,7 +74,8 @@ describe('LibraryScreen', () => {
 
     await waitFor(() => {
       const raw = JSON.parse(localStorage.getItem('reading-adventure-app-state')!)
-      expect(raw.data.user.points).toBe(100)
+      // 100 book completion + 50 "First Steps" achievement reward
+      expect(raw.data.user.points).toBe(150)
       expect(
         raw.data.bookProgress.find((p: { bookId: string }) => p.bookId === 'book-1').completed
       ).toBe(true)

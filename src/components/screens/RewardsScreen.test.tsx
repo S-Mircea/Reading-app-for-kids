@@ -19,7 +19,14 @@ function seedState(overrides: Partial<AppState['user']> = {}, extra: Partial<App
       ...overrides,
     },
     bookProgress: [],
-    quizResults: [],
+    // 3 completed quizzes back the Quiz Master progress of 3
+    quizResults: [1, 2, 3].map((n) => ({
+      quizId: `quiz-${n}`,
+      score: 3,
+      totalQuestions: 5,
+      completedAt: '2026-07-01T10:00:00.000Z',
+      pointsEarned: 110,
+    })),
     storyProgress: [],
     achievements: [
       {

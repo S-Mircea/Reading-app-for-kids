@@ -1,8 +1,11 @@
-import { useState, useEffect, useCallback, ReactNode } from 'react'
+import { useState, useEffect, useCallback, useContext, ReactNode } from 'react'
 import { AppState, User, BookProgress, QuizResult, StoryProgress, Achievement } from '../types'
 import { StorageService } from '../services/StorageService'
 import contentService from '../services/ContentService'
 import { getLevelForPoints } from '../utils/levels'
+import { computeAchievements } from '../utils/progression'
+import { fireConfetti } from '../utils/confetti'
+import { ToastContext } from '../components/ui/toast-context'
 import { AppContext } from './app-context'
 
 const storageService = new StorageService()
@@ -17,6 +20,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [achievements, setAchievements] = useState<Achievement[]>([])
   const [purchasedItems, setPurchasedItems] = useState<string[]>([])
   const [isReady, setIsReady] = useState(false)
+  // Toast is optional so the provider also works without a ToastProvider (e.g. in tests)
+  const toast = useContext(ToastContext)
 
   // Load data from localStorage on mount
   useEffect(() => {
@@ -56,6 +61,40 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
     storageService.saveAppState(state)
   }, [isReady, user, bookProgress, quizResults, storyProgress, achievements, purchasedItems])
+
+  // Recompute achievement progress from live stats; award rewards on unlock
+  useEffect(() => {
+    if (!isReady || achievements.length === 0) return
+
+    const stats = {
+      completedBooks: bookProgress.filter((p) => p.completed).length,
+      quizCount: quizResults.length,
+      perfectQuizzes: quizResults.filter((r) => r.score === r.totalQuestions).length,
+      completedStories: storyProgress.filter((p) => p.completedAt).length,
+      points: user.points,
+      streak: user.streak,
+      minutesRead: user.minutesRead,
+    }
+    const { updated, newlyCompleted } = computeAchievements(achievements, stats)
+
+    const changed = updated.some(
+      (a, i) => a.progress !== achievements[i].progress || a.completed !== achievements[i].completed
+    )
+    if (!changed) return
+
+    setAchievements(updated)
+    if (newlyCompleted.length > 0) {
+      const rewardTotal = newlyCompleted.reduce((sum, a) => sum + a.reward, 0)
+      setUser((prev) => {
+        const newPoints = prev.points + rewardTotal
+        return { ...prev, points: newPoints, level: getLevelForPoints(newPoints).level }
+      })
+      fireConfetti()
+      for (const a of newlyCompleted) {
+        toast?.showToast(`Achievement unlocked: ${a.title}! +${a.reward} ⭐`, 'achievement')
+      }
+    }
+  }, [isReady, achievements, bookProgress, quizResults, storyProgress, user.points, user.streak, user.minutesRead, toast])
 
   const updateUser = useCallback((updates: Partial<User>) => {
     setUser((prev) => ({ ...prev, ...updates }))

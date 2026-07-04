@@ -28,8 +28,8 @@ function AppLayout() {
 function App() {
   return (
     <ErrorBoundary>
-      <AppProvider>
-        <ToastProvider>
+      <ToastProvider>
+        <AppProvider>
           <BrowserRouter>
             <div className="app">
               <Routes>
@@ -46,8 +46,8 @@ function App() {
               </Routes>
             </div>
           </BrowserRouter>
-        </ToastProvider>
-      </AppProvider>
+        </AppProvider>
+      </ToastProvider>
     </ErrorBoundary>
   )
 }
