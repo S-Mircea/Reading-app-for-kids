@@ -1,7 +1,13 @@
 import { AppState } from '../types'
 
 const STORAGE_KEY = 'reading-adventure-app'
-const STORAGE_VERSION = '1.0'
+const STORAGE_VERSION = '2.0'
+
+interface StoredPayload {
+  version: string
+  timestamp: string
+  data: AppState
+}
 
 export class StorageService {
   private getStorageKey(key: string): string {
@@ -10,7 +16,7 @@ export class StorageService {
 
   async saveAppState(state: AppState): Promise<void> {
     try {
-      const dataToSave = {
+      const dataToSave: StoredPayload = {
         version: STORAGE_VERSION,
         timestamp: new Date().toISOString(),
         data: state,
@@ -29,19 +35,40 @@ export class StorageService {
         return null
       }
 
-      const parsed = JSON.parse(savedData)
-
-      // Version migration logic
-      if (parsed.version !== STORAGE_VERSION) {
-        console.warn('Storage version mismatch, migrating data...')
-        // Add migration logic here if needed in future versions
+      const parsed = JSON.parse(savedData) as StoredPayload
+      if (!parsed || typeof parsed !== 'object' || !parsed.data) {
+        return null
       }
 
-      return parsed.data as AppState
+      if (parsed.version !== STORAGE_VERSION) {
+        const migrated = this.migrate(parsed)
+        if (migrated) {
+          // Re-persist under the current version so migration runs only once
+          await this.saveAppState(migrated)
+        }
+        return migrated
+      }
+
+      return parsed.data
     } catch (error) {
       console.error('Error loading app state:', error)
       return null
     }
+  }
+
+  /**
+   * Migrate older payloads to the current shape. v1 stored Date objects
+   * (already ISO strings after JSON round-trip) and had no purchasedItems.
+   */
+  private migrate(payload: StoredPayload): AppState | null {
+    if (payload.version === '1.0') {
+      return {
+        ...payload.data,
+        purchasedItems: payload.data.purchasedItems ?? [],
+      }
+    }
+    console.warn(`Unknown storage version "${payload.version}", discarding saved state`)
+    return null
   }
 
   async clearAll(): Promise<void> {
@@ -55,34 +82,6 @@ export class StorageService {
     } catch (error) {
       console.error('Error clearing storage:', error)
       throw new Error('Failed to clear storage')
-    }
-  }
-
-  async saveItem<T>(key: string, data: T): Promise<void> {
-    try {
-      localStorage.setItem(this.getStorageKey(key), JSON.stringify(data))
-    } catch (error) {
-      console.error(`Error saving ${key}:`, error)
-      throw new Error(`Failed to save ${key}`)
-    }
-  }
-
-  async loadItem<T>(key: string): Promise<T | null> {
-    try {
-      const data = localStorage.getItem(this.getStorageKey(key))
-      return data ? (JSON.parse(data) as T) : null
-    } catch (error) {
-      console.error(`Error loading ${key}:`, error)
-      return null
-    }
-  }
-
-  async removeItem(key: string): Promise<void> {
-    try {
-      localStorage.removeItem(this.getStorageKey(key))
-    } catch (error) {
-      console.error(`Error removing ${key}:`, error)
-      throw new Error(`Failed to remove ${key}`)
     }
   }
 

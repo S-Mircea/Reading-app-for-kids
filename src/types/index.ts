@@ -27,7 +27,8 @@ export interface Book {
 export interface BookProgress {
   bookId: string
   progress: number
-  lastRead: Date
+  /** ISO date string */
+  lastRead: string
   completed: boolean
 }
 
@@ -53,7 +54,8 @@ export interface QuizResult {
   quizId: string
   score: number
   totalQuestions: number
-  completedAt: Date
+  /** ISO date string */
+  completedAt: string
   pointsEarned: number
 }
 
@@ -86,6 +88,8 @@ export interface StoryProgress {
   currentSceneId: string
   choices: string[]
   pointsEarned: number
+  /** ISO date string, set when the story reaches an ending */
+  completedAt?: string
 }
 
 export interface Badge {
@@ -94,7 +98,8 @@ export interface Badge {
   description: string
   icon: string
   unlocked: boolean
-  unlockedAt?: Date
+  /** ISO date string */
+  unlockedAt?: string
 }
 
 export interface Achievement {
@@ -114,4 +119,6 @@ export interface AppState {
   quizResults: QuizResult[]
   storyProgress: StoryProgress[]
   achievements: Achievement[]
+  /** Shop item ids the user has bought */
+  purchasedItems: string[]
 }

@@ -15,6 +15,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [quizResults, setQuizResults] = useState<QuizResult[]>([])
   const [storyProgress, setStoryProgress] = useState<StoryProgress[]>([])
   const [achievements, setAchievements] = useState<Achievement[]>([])
+  const [purchasedItems, setPurchasedItems] = useState<string[]>([])
 
   // Load data from localStorage on mount
   useEffect(() => {
@@ -26,6 +27,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setQuizResults(savedState.quizResults || [])
         setStoryProgress(savedState.storyProgress || [])
         setAchievements(savedState.achievements || contentService.getAllAchievements())
+        setPurchasedItems(savedState.purchasedItems || [])
       } else {
         // Initialize with achievements from content service on first load
         setAchievements(contentService.getAllAchievements())
@@ -42,9 +44,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       quizResults,
       storyProgress,
       achievements,
+      purchasedItems,
     }
     storageService.saveAppState(state)
-  }, [user, bookProgress, quizResults, storyProgress, achievements])
+  }, [user, bookProgress, quizResults, storyProgress, achievements, purchasedItems])
 
   const updateUser = (updates: Partial<User>) => {
     setUser((prev) => ({ ...prev, ...updates }))
@@ -71,7 +74,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             ? {
                 ...p,
                 progress,
-                lastRead: new Date(),
+                lastRead: new Date().toISOString(),
                 completed: progress >= 100,
               }
             : p
@@ -82,7 +85,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           {
             bookId,
             progress,
-            lastRead: new Date(),
+            lastRead: new Date().toISOString(),
             completed: progress >= 100,
           },
         ]
