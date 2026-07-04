@@ -56,9 +56,9 @@ describe('StorageService', () => {
   })
 
   it('migrates a v1 payload: adds purchasedItems and keeps data', async () => {
-    const v1State = makeState()
     // v1 had no purchasedItems and stored Date objects (serialized to ISO strings by JSON)
-    const { purchasedItems: _purchasedItems, ...v1Data } = v1State
+    const v1Data: Partial<AppState> = makeState()
+    delete v1Data.purchasedItems
     localStorage.setItem(
       STATE_KEY,
       JSON.stringify({ version: '1.0', timestamp: '2026-07-01T00:00:00.000Z', data: v1Data })

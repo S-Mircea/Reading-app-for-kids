@@ -1,12 +1,12 @@
-import { useState, useEffect, ReactNode } from 'react'
+import { useState, useEffect, useCallback, ReactNode } from 'react'
 import { AppState, User, BookProgress, QuizResult, StoryProgress, Achievement } from '../types'
 import { StorageService } from '../services/StorageService'
 import contentService from '../services/ContentService'
+import { getLevelForPoints } from '../utils/levels'
 import { AppContext } from './app-context'
 
 const storageService = new StorageService()
 
-// Load default user from content service
 const defaultUser: User = contentService.getDefaultUser() as User
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -16,11 +16,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [storyProgress, setStoryProgress] = useState<StoryProgress[]>([])
   const [achievements, setAchievements] = useState<Achievement[]>([])
   const [purchasedItems, setPurchasedItems] = useState<string[]>([])
+  const [isReady, setIsReady] = useState(false)
 
   // Load data from localStorage on mount
   useEffect(() => {
+    let cancelled = false
     const loadData = async () => {
       const savedState = await storageService.loadAppState()
+      if (cancelled) return
       if (savedState) {
         setUser(savedState.user || defaultUser)
         setBookProgress(savedState.bookProgress || [])
@@ -29,15 +32,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setAchievements(savedState.achievements || contentService.getAllAchievements())
         setPurchasedItems(savedState.purchasedItems || [])
       } else {
-        // Initialize with achievements from content service on first load
         setAchievements(contentService.getAllAchievements())
       }
+      setIsReady(true)
     }
     loadData()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
-  // Save data to localStorage whenever state changes
+  // Persist state changes — only after hydration, so saved data is never
+  // overwritten with defaults before the initial load completes.
   useEffect(() => {
+    if (!isReady) return
     const state: AppState = {
       user,
       bookProgress,
@@ -47,107 +55,131 @@ export function AppProvider({ children }: { children: ReactNode }) {
       purchasedItems,
     }
     storageService.saveAppState(state)
-  }, [user, bookProgress, quizResults, storyProgress, achievements, purchasedItems])
+  }, [isReady, user, bookProgress, quizResults, storyProgress, achievements, purchasedItems])
 
-  const updateUser = (updates: Partial<User>) => {
+  const updateUser = useCallback((updates: Partial<User>) => {
     setUser((prev) => ({ ...prev, ...updates }))
-  }
+  }, [])
 
-  const addPoints = (points: number) => {
+  const addPoints = useCallback((points: number) => {
     setUser((prev) => {
-      const newPoints = prev.points + points
-      const newLevel = Math.floor(newPoints / 1000) + 1
+      const newPoints = Math.max(0, prev.points + points)
       return {
         ...prev,
         points: newPoints,
-        level: newLevel,
+        level: getLevelForPoints(newPoints).level,
       }
     })
-  }
+  }, [])
 
-  const updateBookProgress = (bookId: string, progress: number) => {
-    setBookProgress((prev) => {
-      const existing = prev.find((p) => p.bookId === bookId)
-      if (existing) {
-        return prev.map((p) =>
-          p.bookId === bookId
-            ? {
-                ...p,
-                progress,
-                lastRead: new Date().toISOString(),
-                completed: progress >= 100,
-              }
-            : p
-        )
-      } else {
-        return [
-          ...prev,
-          {
-            bookId,
-            progress,
-            lastRead: new Date().toISOString(),
-            completed: progress >= 100,
-          },
-        ]
+  const addMinutesRead = useCallback((minutes: number) => {
+    setUser((prev) => ({ ...prev, minutesRead: prev.minutesRead + minutes }))
+  }, [])
+
+  const updateBookProgress = useCallback(
+    (bookId: string, progress: number) => {
+      const clamped = Math.max(0, Math.min(100, progress))
+      const existing = bookProgress.find((p) => p.bookId === bookId)
+      const wasAlreadyCompleted = existing?.completed ?? false
+
+      const entry: BookProgress = {
+        bookId,
+        progress: clamped,
+        lastRead: new Date().toISOString(),
+        completed: wasAlreadyCompleted || clamped >= 100,
       }
-    })
-
-    // Award points for completing a book
-    if (progress >= 100) {
-      addPoints(100)
-    }
-  }
-
-  const addQuizResult = (result: QuizResult) => {
-    setQuizResults((prev) => [...prev, result])
-    addPoints(result.pointsEarned)
-  }
-
-  const updateStoryProgress = (storyId: string, sceneId: string, choice?: string) => {
-    setStoryProgress((prev) => {
-      const existing = prev.find((p) => p.storyId === storyId)
-      if (existing) {
-        return prev.map((p) =>
-          p.storyId === storyId
-            ? {
-                ...p,
-                currentSceneId: sceneId,
-                choices: choice ? [...p.choices, choice] : p.choices,
-              }
-            : p
-        )
-      } else {
-        return [
-          ...prev,
-          {
-            storyId,
-            currentSceneId: sceneId,
-            choices: choice ? [choice] : [],
-            pointsEarned: 0,
-          },
-        ]
-      }
-    })
-  }
-
-  const unlockAchievement = (achievementId: string) => {
-    setAchievements((prev) =>
-      prev.map((a) =>
-        a.id === achievementId && !a.completed
-          ? { ...a, completed: true, progress: a.target }
-          : a
+      setBookProgress((prev) =>
+        prev.some((p) => p.bookId === bookId)
+          ? prev.map((p) => (p.bookId === bookId ? entry : p))
+          : [...prev, entry]
       )
-    )
-  }
 
-  const resetApp = () => {
+      // Award completion points only the first time a book is finished
+      if (clamped >= 100 && !wasAlreadyCompleted) {
+        addPoints(100)
+      }
+    },
+    [bookProgress, addPoints]
+  )
+
+  const addQuizResult = useCallback(
+    (result: QuizResult) => {
+      setQuizResults((prev) => [...prev, result])
+      addPoints(result.pointsEarned)
+    },
+    [addPoints]
+  )
+
+  const updateStoryProgress = useCallback(
+    (storyId: string, sceneId: string, choice?: string) => {
+      setStoryProgress((prev) => {
+        const existing = prev.find((p) => p.storyId === storyId)
+        if (existing) {
+          return prev.map((p) =>
+            p.storyId === storyId
+              ? {
+                  ...p,
+                  currentSceneId: sceneId,
+                  choices: choice ? [...p.choices, choice] : p.choices,
+                }
+              : p
+          )
+        }
+        return [
+          ...prev,
+          { storyId, currentSceneId: sceneId, choices: choice ? [choice] : [], pointsEarned: 0 },
+        ]
+      })
+    },
+    []
+  )
+
+  const completeStory = useCallback(
+    (storyId: string, points: number) => {
+      const existing = storyProgress.find((p) => p.storyId === storyId)
+      if (existing?.completedAt) return
+
+      const completedAt = new Date().toISOString()
+      setStoryProgress((prev) => {
+        const current = prev.find((p) => p.storyId === storyId)
+        if (current) {
+          return prev.map((p) =>
+            p.storyId === storyId
+              ? { ...p, completedAt, pointsEarned: p.pointsEarned + points }
+              : p
+          )
+        }
+        return [
+          ...prev,
+          { storyId, currentSceneId: '', choices: [], pointsEarned: points, completedAt },
+        ]
+      })
+      addPoints(points)
+    },
+    [storyProgress, addPoints]
+  )
+
+  const purchaseItem = useCallback(
+    (itemId: string, price: number): boolean => {
+      if (user.points < price || purchasedItems.includes(itemId)) {
+        return false
+      }
+      setPurchasedItems((prev) => [...prev, itemId])
+      addPoints(-price)
+      return true
+    },
+    [user.points, purchasedItems, addPoints]
+  )
+
+  const resetApp = useCallback(() => {
     setUser(defaultUser)
     setBookProgress([])
     setQuizResults([])
     setStoryProgress([])
-    setAchievements([])
+    setAchievements(contentService.getAllAchievements())
+    setPurchasedItems([])
     storageService.clearAll()
-  }
+  }, [])
 
   return (
     <AppContext.Provider
@@ -157,12 +189,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
         quizResults,
         storyProgress,
         achievements,
+        purchasedItems,
+        isReady,
         updateUser,
         addPoints,
+        addMinutesRead,
         updateBookProgress,
         addQuizResult,
         updateStoryProgress,
-        unlockAchievement,
+        completeStory,
+        purchaseItem,
         resetApp,
       }}
     >

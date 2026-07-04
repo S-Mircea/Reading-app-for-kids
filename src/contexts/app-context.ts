@@ -7,12 +7,17 @@ export interface AppContextType {
   quizResults: QuizResult[]
   storyProgress: StoryProgress[]
   achievements: Achievement[]
+  purchasedItems: string[]
+  /** True once saved state has been loaded from storage */
+  isReady: boolean
   updateUser: (updates: Partial<User>) => void
   addPoints: (points: number) => void
+  addMinutesRead: (minutes: number) => void
   updateBookProgress: (bookId: string, progress: number) => void
   addQuizResult: (result: QuizResult) => void
   updateStoryProgress: (storyId: string, sceneId: string, choice?: string) => void
-  unlockAchievement: (achievementId: string) => void
+  completeStory: (storyId: string, points: number) => void
+  purchaseItem: (itemId: string, price: number) => boolean
   resetApp: () => void
 }
 

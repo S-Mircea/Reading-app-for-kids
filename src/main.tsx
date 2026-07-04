@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import '@fontsource-variable/baloo-2'
 import App from './App'
 import './styles/index.css'
 

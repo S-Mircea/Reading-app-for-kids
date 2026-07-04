@@ -1,0 +1,30 @@
+.progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--border-color);
+  overflow: hidden;
+}
+
+.progress-fill-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transition: width 500ms cubic-bezier(0.34, 1.2, 0.64, 1);
+  position: relative;
+}
+
+.progress-fill-bar::after {
+  content: '';
+  position: absolute;
+  inset: 2px 4px auto 4px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill-bar {
+    transition: none;
+  }
+}
