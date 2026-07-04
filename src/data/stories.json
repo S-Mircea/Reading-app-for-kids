@@ -1,0 +1,260 @@
+[
+  {
+    "id": "story-1",
+    "title": "The Dragon's Secret",
+    "description": "Help Maya discover the ancient dragon's treasure!",
+    "cover": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    "difficulty": "medium",
+    "category": "Fantasy",
+    "scenes": [
+      {
+        "id": "scene-1",
+        "text": "Once upon a time, in a castle high on a misty mountain, lived a brave young girl named Maya. She loved to explore and dream of grand adventures. One starry night, Maya heard a mysterious sound coming from the old tower. ROOOAAAAR!",
+        "image": "🐉",
+        "choices": [
+          {
+            "text": "Investigate the sound",
+            "nextSceneId": "scene-2",
+            "points": 10
+          },
+          {
+            "text": "Run away to safety",
+            "nextSceneId": "scene-3",
+            "points": 5
+          },
+          {
+            "text": "Go back to sleep",
+            "nextSceneId": "scene-4",
+            "points": 0
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "text": "Maya bravely climbed the spiral stairs to the tower. There, she found a magnificent purple dragon! The dragon looked sad. 'I've been guarding a treasure for 100 years, but I've forgotten where I hid it,' the dragon said. 'Will you help me find it?'",
+        "image": "🏰",
+        "choices": [
+          {
+            "text": "Help the dragon",
+            "nextSceneId": "scene-5",
+            "points": 15
+          },
+          {
+            "text": "Ask for a reward first",
+            "nextSceneId": "scene-6",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "scene-3",
+        "text": "Maya ran to her room and hid under the covers. But she couldn't sleep. The sound kept echoing in her mind. Finally, her curiosity won. She decided to be brave and investigate.",
+        "image": "🛏️",
+        "choices": [
+          {
+            "text": "Go to the tower",
+            "nextSceneId": "scene-2",
+            "points": 5
+          }
+        ]
+      },
+      {
+        "id": "scene-4",
+        "text": "Maya tried to sleep, but the mysterious sound haunted her dreams. In the morning, she regretted not being brave enough to investigate. Sometimes the greatest adventures come from facing our fears!",
+        "image": "😴",
+        "isEnding": true
+      },
+      {
+        "id": "scene-5",
+        "text": "Maya and the dragon searched everywhere! They looked in the library, the kitchen, and the dungeon. Finally, Maya noticed something strange - a map carved into the dragon's favorite sleeping spot! Following the map, they found a hidden cave filled with golden treasures!",
+        "image": "💎",
+        "choices": [
+          {
+            "text": "Share the treasure",
+            "nextSceneId": "scene-7",
+            "points": 20
+          },
+          {
+            "text": "Keep it secret",
+            "nextSceneId": "scene-8",
+            "points": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-6",
+        "text": "The dragon looked disappointed. 'True friendship isn't about rewards,' he said sadly. Maya felt ashamed. She realized that helping someone shouldn't depend on getting something back.",
+        "image": "😔",
+        "choices": [
+          {
+            "text": "Apologize and help",
+            "nextSceneId": "scene-5",
+            "points": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-7",
+        "text": "Maya and the dragon decided to use the treasure to help everyone in the kingdom! They built schools, libraries, and parks. Maya became known as the girl who befriended a dragon, and they remained best friends forever. You earned the 'Dragon Friend' badge!",
+        "image": "🎉",
+        "isEnding": true
+      },
+      {
+        "id": "scene-8",
+        "text": "Maya and the dragon kept the treasure hidden. But soon, Maya felt guilty about keeping such wonderful things secret. She learned that sharing brings more joy than keeping things to yourself.",
+        "image": "🤔",
+        "isEnding": true
+      }
+    ]
+  },
+  {
+    "id": "story-2",
+    "title": "Space Mission",
+    "description": "Choose your path through the galaxy!",
+    "cover": "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+    "difficulty": "medium",
+    "category": "Science Fiction",
+    "scenes": [
+      {
+        "id": "scene-1",
+        "text": "Welcome aboard the Starship Explorer! You are Captain Nova, and your mission is to find a new planet for humans to explore. Your ship's computer beeps: 'Three planets detected nearby. Which should we investigate?'",
+        "image": "🚀",
+        "choices": [
+          {
+            "text": "The blue water planet",
+            "nextSceneId": "scene-2",
+            "points": 10
+          },
+          {
+            "text": "The red desert planet",
+            "nextSceneId": "scene-3",
+            "points": 10
+          },
+          {
+            "text": "The green jungle planet",
+            "nextSceneId": "scene-4",
+            "points": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "text": "Landing on the blue planet, you discover it's covered in beautiful oceans! Friendly dolphin-like aliens swim up to greet you. They show you underwater cities made of crystal. This planet could be perfect for a water research station!",
+        "image": "🌊",
+        "isEnding": true
+      },
+      {
+        "id": "scene-3",
+        "text": "The red planet's surface is covered in amazing rock formations. You discover ancient alien ruins! Inside, you find technology that could help Earth. You've made an incredible archaeological discovery!",
+        "image": "🏜️",
+        "isEnding": true
+      },
+      {
+        "id": "scene-4",
+        "text": "The jungle planet is filled with giant colorful trees and strange singing birds. You meet small alien creatures who communicate through music. They teach you their songs, and you become the first human to learn an alien language!",
+        "image": "🌳",
+        "isEnding": true
+      }
+    ]
+  },
+  {
+    "id": "story-3",
+    "title": "Underwater Quest",
+    "description": "Explore the deep sea mysteries!",
+    "cover": "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+    "difficulty": "easy",
+    "category": "Adventure",
+    "scenes": [
+      {
+        "id": "scene-1",
+        "text": "You're a young marine biologist exploring the ocean in a submarine. Suddenly, you spot something glowing in the deep water. Your submarine has enough power for one dive. What do you investigate?",
+        "image": "🌊",
+        "choices": [
+          {
+            "text": "The glowing cave",
+            "nextSceneId": "scene-2",
+            "points": 10
+          },
+          {
+            "text": "The coral reef",
+            "nextSceneId": "scene-3",
+            "points": 10
+          },
+          {
+            "text": "The ancient shipwreck",
+            "nextSceneId": "scene-4",
+            "points": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "text": "Inside the glowing cave, you discover a new species of bioluminescent jellyfish! They light up the cave like underwater stars. Scientists will be so excited about your discovery! You name them 'Sparkle Jellies.'",
+        "image": "✨",
+        "isEnding": true
+      },
+      {
+        "id": "scene-3",
+        "text": "At the coral reef, you find it's sick and losing color. You collect samples and discover pollution is the cause. Your research helps save the reef! Fish and sea turtles return, and the reef becomes beautiful again.",
+        "image": "🐠",
+        "isEnding": true
+      },
+      {
+        "id": "scene-4",
+        "text": "The shipwreck is from a pirate ship! You find a treasure chest, but it's not filled with gold - it's filled with letters from sailors to their families. You help return the letters to the sailors' descendants, bringing closure to many families.",
+        "image": "⚓",
+        "isEnding": true
+      }
+    ]
+  },
+  {
+    "id": "story-4",
+    "title": "Superhero Academy",
+    "description": "Train to become a hero!",
+    "cover": "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+    "difficulty": "easy",
+    "category": "Adventure",
+    "scenes": [
+      {
+        "id": "scene-1",
+        "text": "Welcome to Superhero Academy! You've just discovered you have superpowers. The headmaster asks: 'What power would you like to develop?' Choose wisely - it will define your hero journey!",
+        "image": "🦸",
+        "choices": [
+          {
+            "text": "Super strength",
+            "nextSceneId": "scene-2",
+            "points": 10
+          },
+          {
+            "text": "Flight",
+            "nextSceneId": "scene-3",
+            "points": 10
+          },
+          {
+            "text": "Invisibility",
+            "nextSceneId": "scene-4",
+            "points": 10
+          }
+        ]
+      },
+      {
+        "id": "scene-2",
+        "text": "With your super strength, you become the academy's best rescue hero! During a training mission, you save people from a collapsing building. Everyone cheers for you! You graduate as 'The Mighty Protector!'",
+        "image": "💪",
+        "isEnding": true
+      },
+      {
+        "id": "scene-3",
+        "text": "Flying is amazing! You soar through the clouds and can reach people others can't. During your final exam, you rescue a kitten from a tall tree while stopping a runaway balloon. You become 'Sky Guardian!'",
+        "image": "☁️",
+        "isEnding": true
+      },
+      {
+        "id": "scene-4",
+        "text": "Your invisibility power makes you perfect for secret missions! You help catch bad guys by sneaking around unseen. At graduation, you receive the 'Shadow Hero' award for stealth and strategy!",
+        "image": "👻",
+        "isEnding": true
+      }
+    ]
+  }
+]

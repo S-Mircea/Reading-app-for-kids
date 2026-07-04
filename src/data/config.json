@@ -1,0 +1,42 @@
+{
+  "app": {
+    "name": "Reading Adventure",
+    "version": "1.0.0",
+    "mascot": {
+      "name": "Ollie",
+      "emoji": "🦉",
+      "greeting": "Hi! I'm Ollie the Owl. Let's start your reading adventure!"
+    }
+  },
+  "points": {
+    "readingPerMinute": 5,
+    "quizCorrectAnswer": 20,
+    "quizCompletion": 50,
+    "storyCompletion": 25,
+    "dailyGoal": 50,
+    "weeklyStreak": 100
+  },
+  "levels": {
+    "1": { "title": "Reading Rookie", "pointsRequired": 0 },
+    "2": { "title": "Book Explorer", "pointsRequired": 200 },
+    "3": { "title": "Story Seeker", "pointsRequired": 500 },
+    "4": { "title": "Page Turner", "pointsRequired": 1000 },
+    "5": { "title": "Reading Master", "pointsRequired": 2000 },
+    "6": { "title": "Literary Hero", "pointsRequired": 3500 },
+    "7": { "title": "Book Legend", "pointsRequired": 5000 },
+    "8": { "title": "Reading Champion", "pointsRequired": 7500 },
+    "9": { "title": "Master Reader", "pointsRequired": 10000 },
+    "10": { "title": "Reading Wizard", "pointsRequired": 15000 }
+  },
+  "goals": {
+    "dailyReadingMinutes": 20,
+    "weeklyBooks": 2,
+    "monthlyQuizzes": 10
+  },
+  "ui": {
+    "welcomeScreenDuration": 3000,
+    "notificationDuration": 3000,
+    "animationSpeed": "normal",
+    "soundEffects": true
+  }
+}

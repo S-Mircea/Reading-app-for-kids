@@ -1,0 +1,203 @@
+[
+  {
+    "id": "quiz-1",
+    "title": "Superhero Stories",
+    "description": "Test your knowledge about heroes!",
+    "difficulty": "easy",
+    "points": 100,
+    "category": "Adventure",
+    "questions": [
+      {
+        "id": "q1-1",
+        "question": "What is a superhero's special power called?",
+        "options": ["Super skill", "Superpower", "Magic trick", "Special move"],
+        "correctAnswer": 1,
+        "explanation": "A superhero's special ability is called a 'superpower'!"
+      },
+      {
+        "id": "q1-2",
+        "question": "What do superheroes wear to hide their identity?",
+        "options": ["Hat", "Mask", "Sunglasses", "Scarf"],
+        "correctAnswer": 1,
+        "explanation": "Superheroes wear masks to keep their real identity secret!"
+      },
+      {
+        "id": "q1-3",
+        "question": "What is a superhero's main goal?",
+        "options": ["To be famous", "To help people", "To be rich", "To look cool"],
+        "correctAnswer": 1,
+        "explanation": "Superheroes want to help and protect people!"
+      },
+      {
+        "id": "q1-4",
+        "question": "What is Superman's weakness?",
+        "options": ["Water", "Fire", "Kryptonite", "Ice"],
+        "correctAnswer": 2,
+        "explanation": "Kryptonite is the only thing that can weaken Superman!"
+      },
+      {
+        "id": "q1-5",
+        "question": "Which superhero can climb walls?",
+        "options": ["Batman", "Spider-Man", "Flash", "Aquaman"],
+        "correctAnswer": 1,
+        "explanation": "Spider-Man has the amazing ability to climb walls like a spider!"
+      }
+    ]
+  },
+  {
+    "id": "quiz-2",
+    "title": "Dragons & Magic",
+    "description": "How much do you know about magical creatures?",
+    "difficulty": "medium",
+    "points": 150,
+    "category": "Fantasy",
+    "questions": [
+      {
+        "id": "q2-1",
+        "question": "What do dragons usually guard?",
+        "options": ["Books", "Treasure", "Flowers", "Toys"],
+        "correctAnswer": 1,
+        "explanation": "In most stories, dragons guard precious treasure and gold!"
+      },
+      {
+        "id": "q2-2",
+        "question": "What can most dragons breathe?",
+        "options": ["Water", "Air", "Fire", "Ice"],
+        "correctAnswer": 2,
+        "explanation": "Most dragons can breathe fire!"
+      },
+      {
+        "id": "q2-3",
+        "question": "What is a baby dragon called?",
+        "options": ["Pup", "Dragonling", "Hatchling", "Cub"],
+        "correctAnswer": 2,
+        "explanation": "A baby dragon is called a hatchling because it hatches from an egg!"
+      },
+      {
+        "id": "q2-4",
+        "question": "What tool do wizards use to cast spells?",
+        "options": ["Wand", "Stick", "Pencil", "Sword"],
+        "correctAnswer": 0,
+        "explanation": "Wizards use magical wands to cast their spells!"
+      },
+      {
+        "id": "q2-5",
+        "question": "What gives a unicorn its magic?",
+        "options": ["Wings", "Horn", "Tail", "Hooves"],
+        "correctAnswer": 1,
+        "explanation": "A unicorn's magical horn gives it special powers!"
+      },
+      {
+        "id": "q2-6",
+        "question": "What do you call a place where wizards learn magic?",
+        "options": ["Magic factory", "Wizard school", "Spell house", "Magic shop"],
+        "correctAnswer": 1,
+        "explanation": "Young wizards learn magic at wizard schools!"
+      },
+      {
+        "id": "q2-7",
+        "question": "What can a phoenix do that's very special?",
+        "options": ["Live forever", "Rise from ashes", "Become invisible", "Fly to space"],
+        "correctAnswer": 1,
+        "explanation": "A phoenix can be reborn from its own ashes!"
+      }
+    ]
+  },
+  {
+    "id": "quiz-3",
+    "title": "Space Adventures",
+    "description": "Journey through the cosmos!",
+    "difficulty": "medium",
+    "points": 120,
+    "category": "Science",
+    "questions": [
+      {
+        "id": "q3-1",
+        "question": "What is the closest star to Earth?",
+        "options": ["Moon", "Sun", "Mars", "Venus"],
+        "correctAnswer": 1,
+        "explanation": "The Sun is our closest star and gives us light and warmth!"
+      },
+      {
+        "id": "q3-2",
+        "question": "How many planets are in our solar system?",
+        "options": ["7", "8", "9", "10"],
+        "correctAnswer": 1,
+        "explanation": "There are 8 planets in our solar system!"
+      },
+      {
+        "id": "q3-3",
+        "question": "What is the largest planet?",
+        "options": ["Earth", "Mars", "Jupiter", "Saturn"],
+        "correctAnswer": 2,
+        "explanation": "Jupiter is the biggest planet in our solar system!"
+      },
+      {
+        "id": "q3-4",
+        "question": "What do astronauts wear in space?",
+        "options": ["Regular clothes", "Spacesuit", "Diving suit", "Armor"],
+        "correctAnswer": 1,
+        "explanation": "Astronauts wear special spacesuits to stay safe in space!"
+      },
+      {
+        "id": "q3-5",
+        "question": "What is a shooting star really?",
+        "options": ["Star", "Meteor", "Planet", "Rocket"],
+        "correctAnswer": 1,
+        "explanation": "Shooting stars are actually meteors burning up in the atmosphere!"
+      },
+      {
+        "id": "q3-6",
+        "question": "Which planet is known as the Red Planet?",
+        "options": ["Venus", "Mars", "Mercury", "Jupiter"],
+        "correctAnswer": 1,
+        "explanation": "Mars is called the Red Planet because of its reddish color!"
+      }
+    ]
+  },
+  {
+    "id": "quiz-4",
+    "title": "Ocean Mysteries",
+    "description": "Dive into ocean knowledge!",
+    "difficulty": "easy",
+    "points": 100,
+    "category": "Science",
+    "questions": [
+      {
+        "id": "q4-1",
+        "question": "What is the largest animal in the ocean?",
+        "options": ["Shark", "Octopus", "Blue Whale", "Dolphin"],
+        "correctAnswer": 2,
+        "explanation": "The blue whale is the largest animal in the ocean and on Earth!"
+      },
+      {
+        "id": "q4-2",
+        "question": "What do fish use to breathe underwater?",
+        "options": ["Lungs", "Gills", "Nose", "Mouth"],
+        "correctAnswer": 1,
+        "explanation": "Fish breathe through gills that take oxygen from water!"
+      },
+      {
+        "id": "q4-3",
+        "question": "What is a group of fish called?",
+        "options": ["Herd", "Pack", "School", "Flock"],
+        "correctAnswer": 2,
+        "explanation": "A group of fish swimming together is called a school!"
+      },
+      {
+        "id": "q4-4",
+        "question": "Which sea creature has eight arms?",
+        "options": ["Jellyfish", "Octopus", "Starfish", "Crab"],
+        "correctAnswer": 1,
+        "explanation": "An octopus has eight flexible arms!"
+      },
+      {
+        "id": "q4-5",
+        "question": "What do dolphins use to communicate?",
+        "options": ["Colors", "Light", "Clicks and whistles", "Bubbles"],
+        "correctAnswer": 2,
+        "explanation": "Dolphins talk to each other using clicks and whistles!"
+      }
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+.stories-screen {
+  min-height: calc(100vh - 80px);
+  padding: var(--spacing-2xl);
+}

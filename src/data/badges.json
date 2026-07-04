@@ -1,0 +1,86 @@
+[
+  {
+    "id": "badge-1",
+    "name": "First Quiz",
+    "description": "Completed your first quiz",
+    "icon": "🎯",
+    "unlocked": false
+  },
+  {
+    "id": "badge-2",
+    "name": "Bookworm",
+    "description": "Read 5 complete books",
+    "icon": "📚",
+    "unlocked": false
+  },
+  {
+    "id": "badge-3",
+    "name": "Week Warrior",
+    "description": "7-day reading streak",
+    "icon": "🔥",
+    "unlocked": false
+  },
+  {
+    "id": "badge-4",
+    "name": "Star Collector",
+    "description": "Earned 1000 points",
+    "icon": "⭐",
+    "unlocked": false
+  },
+  {
+    "id": "badge-5",
+    "name": "Story Creator",
+    "description": "Made story choices in 3 different stories",
+    "icon": "🎨",
+    "unlocked": false
+  },
+  {
+    "id": "badge-6",
+    "name": "Month Master",
+    "description": "30-day reading streak",
+    "icon": "🏆",
+    "unlocked": false
+  },
+  {
+    "id": "badge-7",
+    "name": "Quiz Champion",
+    "description": "Ace 10 quizzes with 80% or higher",
+    "icon": "🎓",
+    "unlocked": false
+  },
+  {
+    "id": "badge-8",
+    "name": "Library Legend",
+    "description": "Read 20 books",
+    "icon": "📖",
+    "unlocked": false
+  },
+  {
+    "id": "badge-9",
+    "name": "Speed Reader",
+    "description": "Read for 60 minutes in one day",
+    "icon": "⚡",
+    "unlocked": false
+  },
+  {
+    "id": "badge-10",
+    "name": "Perfect Score",
+    "description": "Got 100% on any quiz",
+    "icon": "💯",
+    "unlocked": false
+  },
+  {
+    "id": "badge-11",
+    "name": "Early Bird",
+    "description": "Read before 8 AM",
+    "icon": "🌅",
+    "unlocked": false
+  },
+  {
+    "id": "badge-12",
+    "name": "Explorer",
+    "description": "Read books from 5 different genres",
+    "icon": "🗺️",
+    "unlocked": false
+  }
+]

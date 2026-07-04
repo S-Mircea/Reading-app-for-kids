@@ -1,0 +1,66 @@
+[
+  {
+    "id": "shop-1",
+    "name": "Custom Avatar",
+    "description": "Unlock special character designs",
+    "icon": "🎨",
+    "price": 500,
+    "purchased": false
+  },
+  {
+    "id": "shop-2",
+    "name": "Story Themes",
+    "description": "Customize your reading experience",
+    "icon": "🏰",
+    "price": 300,
+    "purchased": false
+  },
+  {
+    "id": "shop-3",
+    "name": "Special Effects",
+    "description": "Add animations to your stories",
+    "icon": "✨",
+    "price": 400,
+    "purchased": false
+  },
+  {
+    "id": "shop-4",
+    "name": "Ollie Pet",
+    "description": "Your reading companion",
+    "icon": "🦉",
+    "price": 200,
+    "purchased": true
+  },
+  {
+    "id": "shop-5",
+    "name": "Sound Effects",
+    "description": "Add cool sounds to your stories",
+    "icon": "🔊",
+    "price": 350,
+    "purchased": false
+  },
+  {
+    "id": "shop-6",
+    "name": "Reading Journal",
+    "description": "Track your favorite books",
+    "icon": "📔",
+    "price": 250,
+    "purchased": false
+  },
+  {
+    "id": "shop-7",
+    "name": "Dragon Badge",
+    "description": "Special exclusive badge",
+    "icon": "🐉",
+    "price": 600,
+    "purchased": false
+  },
+  {
+    "id": "shop-8",
+    "name": "Rainbow Theme",
+    "description": "Colorful reading interface",
+    "icon": "🌈",
+    "price": 450,
+    "purchased": false
+  }
+]

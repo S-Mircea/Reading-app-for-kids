@@ -1,0 +1,19 @@
+.library-screen {
+  min-height: calc(100vh - 80px);
+  padding: var(--spacing-2xl);
+}
+
+.screen-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.screen-container h1 {
+  font-size: var(--font-size-4xl);
+  margin-bottom: var(--spacing-lg);
+}
+
+.coming-soon {
+  font-size: var(--font-size-xl);
+  color: var(--text-secondary);
+}

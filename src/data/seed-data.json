@@ -1,0 +1,120 @@
+{
+  "defaultUser": {
+    "name": "Alex",
+    "level": 1,
+    "points": 0,
+    "streak": 0,
+    "avatar": "👦",
+    "badges": [],
+    "readingGoal": 20,
+    "minutesRead": 0
+  },
+  "leaderboard": [
+    {
+      "id": "user-1",
+      "name": "Sarah",
+      "avatar": "👧",
+      "points": 1450,
+      "rank": 1
+    },
+    {
+      "id": "user-2",
+      "name": "Max",
+      "avatar": "👦",
+      "points": 1380,
+      "rank": 2
+    },
+    {
+      "id": "user-3",
+      "name": "Emma",
+      "avatar": "👧",
+      "points": 1250,
+      "rank": 3
+    },
+    {
+      "id": "user-4",
+      "name": "Liam",
+      "avatar": "👦",
+      "points": 1100,
+      "rank": 4
+    },
+    {
+      "id": "user-5",
+      "name": "Sophia",
+      "avatar": "👧",
+      "points": 980,
+      "rank": 5
+    }
+  ],
+  "initialGoals": [
+    {
+      "id": "goal-1",
+      "title": "Read 20 books this month",
+      "type": "books",
+      "target": 20,
+      "current": 0,
+      "reward": 500,
+      "icon": "📖"
+    },
+    {
+      "id": "goal-2",
+      "title": "Read 30 minutes daily",
+      "type": "minutes",
+      "target": 30,
+      "current": 0,
+      "reward": 50,
+      "icon": "⏱️"
+    },
+    {
+      "id": "goal-3",
+      "title": "Complete 5 quizzes",
+      "type": "quizzes",
+      "target": 5,
+      "current": 0,
+      "reward": 200,
+      "icon": "🎯"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "achievement-1",
+      "title": "First Steps",
+      "description": "Complete your first reading session",
+      "progress": 0,
+      "target": 1,
+      "reward": 50,
+      "icon": "🌟",
+      "completed": false
+    },
+    {
+      "id": "achievement-2",
+      "title": "Quiz Master",
+      "description": "Complete 10 quizzes",
+      "progress": 0,
+      "target": 10,
+      "reward": 200,
+      "icon": "🎓",
+      "completed": false
+    },
+    {
+      "id": "achievement-3",
+      "title": "Story Explorer",
+      "description": "Finish 5 interactive stories",
+      "progress": 0,
+      "target": 5,
+      "reward": 150,
+      "icon": "✨",
+      "completed": false
+    },
+    {
+      "id": "achievement-4",
+      "title": "Point Collector",
+      "description": "Earn 5000 total points",
+      "progress": 0,
+      "target": 5000,
+      "reward": 500,
+      "icon": "💰",
+      "completed": false
+    }
+  ]
+}
