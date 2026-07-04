@@ -82,6 +82,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     )
     if (!changed) return
 
+    // Deliberate derived-state sync: the `changed` guard above terminates the
+    // effect cascade after one settle pass, so this cannot loop.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAchievements(updated)
     if (newlyCompleted.length > 0) {
       const rewardTotal = newlyCompleted.reduce((sum, a) => sum + a.reward, 0)
