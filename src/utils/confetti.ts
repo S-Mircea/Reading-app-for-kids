@@ -6,6 +6,7 @@ const COLORS = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#3b82f6', '#f472b6'
  */
 export function fireConfetti(count = 50): void {
   if (typeof document === 'undefined') return
+  if (typeof Element.prototype.animate !== 'function') return
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
 
   for (let i = 0; i < count; i++) {

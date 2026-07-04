@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../hooks/useApp'
+import contentService from '../../services/ContentService'
 import './HomeScreen.css'
 
 const HomeScreen = () => {
@@ -142,25 +143,28 @@ const HomeScreen = () => {
             <h2>Continue Reading</h2>
             <div className="continue-reading-list">
               {bookProgress
-                .filter((p) => !p.completed)
+                .filter((p) => !p.completed && p.progress > 0)
                 .slice(0, 3)
-                .map((progress) => (
-                  <div key={progress.bookId} className="continue-reading-card">
-                    <div className="book-info">
-                      <div className="book-icon">📖</div>
-                      <div className="book-details">
-                        <h4>Book #{progress.bookId}</h4>
-                        <p>{progress.progress}% complete</p>
+                .map((progress) => {
+                  const book = contentService.getBookById(progress.bookId)
+                  if (!book) return null
+                  return (
+                    <div key={progress.bookId} className="continue-reading-card">
+                      <div className="book-info">
+                        <div className="book-icon">📖</div>
+                        <div className="book-details">
+                          <h4>{book.title}</h4>
+                          <p>
+                            by {book.author} · {progress.progress}% complete
+                          </p>
+                        </div>
                       </div>
+                      <button className="continue-btn" onClick={() => navigate(`/library`)}>
+                        Continue
+                      </button>
                     </div>
-                    <button
-                      className="continue-btn"
-                      onClick={() => navigate(`/library`)}
-                    >
-                      Continue
-                    </button>
-                  </div>
-                ))}
+                  )
+                })}
             </div>
           </section>
         )}
