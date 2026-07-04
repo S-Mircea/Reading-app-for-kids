@@ -138,7 +138,7 @@ const HomeScreen = () => {
           </div>
         </section>
 
-        {bookProgress.length > 0 && (
+        {bookProgress.some((p) => !p.completed && p.progress > 0) && (
           <section className="continue-reading-section">
             <h2>Continue Reading</h2>
             <div className="continue-reading-list">
