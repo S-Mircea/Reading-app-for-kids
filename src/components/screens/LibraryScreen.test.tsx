@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, waitFor, within, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AppProvider } from '../../contexts/AppContext'
 import { ToastProvider } from '../ui/Toast'
@@ -52,9 +52,7 @@ describe('LibraryScreen', () => {
     const slider = within(dialog).getByRole('slider')
 
     // book-1 has 120 pages; page 60 = 50%
-    await userEvent.click(slider)
-    await userEvent.keyboard('{Home}')
-    for (let i = 0; i < 60; i++) await userEvent.keyboard('{ArrowRight}')
+    fireEvent.change(slider, { target: { value: '60' } })
 
     await userEvent.click(within(dialog).getByRole('button', { name: /save my page/i }))
 
